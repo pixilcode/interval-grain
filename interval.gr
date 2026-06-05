@@ -1,0 +1,17 @@
+module Interval
+
+from "float64" include Float64
+
+use Float64.{ isNaN, nan }
+
+provide record Interval {
+  min: Float64,
+  max: Float64,
+}
+
+provide exception InvalidIntervalError(Interval)
+
+provide let empty = { min: nan, max: nan }
+
+provide let isEmpty = (interval: Interval) =>
+  Float64.isNaN(interval.min) && Float64.isNaN(interval.max)

@@ -1,0 +1,30 @@
+module Lib
+
+from "./interval.gr" include Interval
+from "./ops/add.gr" include Add
+from "./ops/div.gr" include Div
+from "./ops/mul.gr" include Mul
+from "./ops/neg.gr" include Neg
+from "./ops/pow.gr" include Pow
+from "./ops/sub.gr" include Sub
+
+use Interval.{ type Interval, exception InvalidIntervalError, empty, isEmpty }
+use Add.{ (+) }
+use Div.{ (/) }
+use Mul.{ (*) }
+use Neg.{ neg }
+use Pow.{ (**) }
+use Sub.{ (-) }
+
+provide {
+  type Interval,
+  exception InvalidIntervalError,
+  empty,
+  isEmpty,
+  neg,
+  (+),
+  (/),
+  (*),
+  (**),
+  (-),
+}

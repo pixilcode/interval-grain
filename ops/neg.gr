@@ -1,0 +1,14 @@
+module Neg
+
+from "float64" include Float64
+from "../interval.gr" include Interval
+
+use Float64.{ neg }
+use Interval.{ type Interval }
+
+provide let neg = (interval: Interval) => {
+  let min = neg(interval.max)
+  let max = neg(interval.min)
+
+  { min, max }: Interval
+}

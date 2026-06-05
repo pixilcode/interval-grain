@@ -1,0 +1,13 @@
+module Mul
+
+from "float64" include Float64
+from "../interval.gr" include Interval
+
+use Float64.{ (+) }
+use Interval.{ type Interval }
+
+let mul = (lhs: Interval, rhs: Interval) => {
+  throw "todo"
+}
+
+provide let (*) = mul

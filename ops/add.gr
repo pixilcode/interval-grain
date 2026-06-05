@@ -1,0 +1,16 @@
+module Add
+
+from "float64" include Float64
+from "../interval.gr" include Interval
+
+use Float64.{ (+) }
+use Interval.{ type Interval }
+
+let add = (lhs: Interval, rhs: Interval) => {
+  let min = lhs.min + rhs.min
+  let max = lhs.max + rhs.max
+
+  { min, max }: Interval
+}
+
+provide let (+) = add

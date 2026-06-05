@@ -1,0 +1,13 @@
+module Div
+
+from "float64" include Float64
+from "../interval.gr" include Interval
+
+use Float64.{ (+) }
+use Interval.{ type Interval }
+
+let div = (lhs: Interval, rhs: Interval) => {
+  throw "todo"
+}
+
+provide let (/) = div

@@ -1,0 +1,13 @@
+module Pow
+
+from "float64" include Float64
+from "../interval.gr" include Interval
+
+use Float64.{ (+) }
+use Interval.{ type Interval }
+
+let pow = (base: Interval, exponent: Interval) => {
+  throw "todo"
+}
+
+provide let (**) = pow

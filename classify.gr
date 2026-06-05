@@ -1,0 +1,37 @@
+module Classify
+
+from "float64" include Float64
+from "./interval.gr" include Interval
+
+use Float64.{ (<), (>) }
+use Interval.{ type Interval, exception InvalidIntervalError, isEmpty }
+
+provide enum IntervalClass {
+  Empty,
+  Positive1,
+  Positive0,
+  Zero,
+  Mixed,
+  Negative0,
+  Negative1,
+}
+
+let classify = (interval: Interval) => {
+  if (isEmpty(interval)) {
+    Empty
+  } else if (interval.min > 0.0d) {
+    Positive1
+  } else if (interval.min == 0.0d && interval.max > 0.0d) {
+    Positive0
+  } else if (interval.min == 0.0d && interval.max == 0.0d) {
+    Zero
+  } else if (interval.min < 0.0d && interval.max > 0.0d) {
+    Mixed
+  } else if (interval.min < 0.0d && interval.max == 0.0d) {
+    Negative0
+  } else if (interval.max < 0.0d) {
+    Negative1
+  } else {
+    throw InvalidIntervalError(interval)
+  }
+}

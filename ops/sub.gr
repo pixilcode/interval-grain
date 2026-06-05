@@ -1,0 +1,16 @@
+module Sub
+
+from "float64" include Float64
+from "../interval.gr" include Interval
+
+use Float64.{ (-) }
+use Interval.{ type Interval }
+
+let sub = (lhs: Interval, rhs: Interval) => {
+  let min = lhs.min - rhs.max
+  let max = lhs.max - rhs.min
+
+  { min, max }: Interval
+}
+
+provide let (-) = sub
